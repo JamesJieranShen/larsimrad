@@ -77,14 +77,13 @@ namespace evgen {
       fhicl::ParameterSet decay_chain = pset.get<fhicl::ParameterSet>("decay_chain");
       int index = 0;
 
-      while (
-        decay_chain.get_if_present<std::string>("isotope_" + std::to_string(index), isotope)) {
-        double activity_scale = decay_chain.get<double>(
-          "activity_scale_" + std::to_string(index), 1.0);
+      while (decay_chain.get_if_present<std::string>("isotope_" + std::to_string(index), isotope)) {
+        double activity_scale =
+          decay_chain.get<double>("activity_scale_" + std::to_string(index), 1.0);
         if (not std::isfinite(activity_scale) or activity_scale < 0.) {
           throw cet::exception("Decay0Gen")
-            << "decay_chain.activity_scale_" << index
-            << " must be finite and nonnegative, but is " << activity_scale << ".\n";
+            << "decay_chain.activity_scale_" << index << " must be finite and nonnegative, but is "
+            << activity_scale << ".\n";
         }
         m_isotope.push_back(isotope);
         m_activity_scale.push_back(activity_scale);
