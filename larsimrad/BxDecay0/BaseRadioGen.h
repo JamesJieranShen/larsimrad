@@ -228,9 +228,8 @@ namespace evgen {
     for (int ix = -1; ix <= 1; ix += 2) {
       for (int iy = -1; iy <= 1; iy += 2) {
         for (int iz = -1; iz <= 1; iz += 2) {
-          double const local[3] = {origin[0] + ix * halfs[0],
-                                   origin[1] + iy * halfs[1],
-                                   origin[2] + iz * halfs[2]};
+          double const local[3] = {
+            origin[0] + ix * halfs[0], origin[1] + iy * halfs[1], origin[2] + iz * halfs[2]};
           double master[3];
           matrix.LocalToMaster(local, master);
           for (int j = 0; j < 3; ++j) {
@@ -389,14 +388,14 @@ namespace evgen {
     std::map<std::string, size_t> nested; // keeps track of nested matches
     CollectPlacements(top, top_matrix, nullptr, nested);
 
-    MF_LOG_INFO("BaseRadioGen") << m_placements.size()
-                                << " placements found to satisfy the regexes, with a total volume of "
-                                << m_volume_cc << " cm^3.\n";
+    MF_LOG_INFO("BaseRadioGen")
+      << m_placements.size() << " placements found to satisfy the regexes, with a total volume of "
+      << m_volume_cc << " cm^3.\n";
 
     for (auto const& [daughter_specifier, count] : nested)
       MF_LOG_WARNING("BaseRadioGen")
-        << count << " placements of " << daughter_specifier << " match the volume and material regexes (\""
-        << m_volume_gen << "\", \"" << m_material
+        << count << " placements of " << daughter_specifier
+        << " match the volume and material regexes (\"" << m_volume_gen << "\", \"" << m_material
         << "\"). They are only sampled as part of the outer placement and their volume is not "
            "counted again. Tighten the regexes if this is not intended.\n";
 
@@ -620,10 +619,9 @@ namespace evgen {
 
       // First placement whose cumulative volume exceeds which_vol.
       auto const placement = std::upper_bound(
-        m_placements.cbegin(),
-        m_placements.cend(),
-        which_vol,
-        [](double vol, Placement const& pl) { return vol < pl.cumulative_volume; });
+        m_placements.cbegin(), m_placements.cend(), which_vol, [](double vol, Placement const& pl) {
+          return vol < pl.cumulative_volume;
+        });
       if (placement == m_placements.cend()) {
         MF_LOG_ERROR("BaseRadioGen") << "No placement found for the sampled volume " << which_vol;
         return false;
